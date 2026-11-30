@@ -557,7 +557,7 @@ jobs:
           command: |
             set -euo pipefail
             test -f /home/circleci/.cache/zap-scanner-orb/2.17.1/noarch/ZAP_2.17.1_Linux.tar.gz
-            expected=$(grep -oP '\["2\.17\.0/noarch"\]="\K[0-9a-f]{128}' src/scripts/install.sh)
+            expected=$(grep -oP '\["2\.17\.1/noarch"\]="\K[0-9a-f]{128}' src/scripts/install.sh)
             test "$(sha512sum /home/circleci/.cache/zap-scanner-orb/2.17.1/noarch/ZAP_2.17.1_Linux.tar.gz | awk '{ print $1 }')" = "${expected}"
       - run:
           name: Install from the cached archive
