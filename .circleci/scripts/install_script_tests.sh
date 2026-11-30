@@ -8,7 +8,7 @@
 # install_test.sh; this exercises ZAP's own behavior against real releases.
 #
 # Optional environment:
-#   SEED_ARCHIVE  Path to an already-downloaded ZAP_2.17.0_Linux.tar.gz, used to
+#   SEED_ARCHIVE  Path to an already-downloaded ZAP_2.17.1_Linux.tar.gz, used to
 #                 avoid re-downloading it (e.g. a restored CircleCI cache).
 
 # Single-quoted snippets below are expanded by child shells, not this one.
@@ -18,7 +18,7 @@ set -uo pipefail
 
 REPO_ROOT=$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)
 SCRIPT="${REPO_ROOT}/src/scripts/install.sh"
-VERSION="2.17.0"
+VERSION="2.17.1"
 ALT_VERSION="2.16.0"
 # The smallest archived release, served only from zaproxy/zap-archive.
 LEGACY_VERSION="2.4.0"
