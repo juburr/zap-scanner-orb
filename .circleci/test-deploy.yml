@@ -27,7 +27,7 @@ commands:
     parameters:
       version:
         type: string
-        default: "2.17.0"
+        default: "2.17.1"
       install_path:
         type: string
         default: "$HOME/zap"
@@ -118,7 +118,7 @@ jobs:
               sleep 2
             done
             cat /tmp/zap-api-version.json; echo
-            grep -q '"version":"2.17.0"' /tmp/zap-api-version.json
+            grep -q '"version":"2.17.1"' /tmp/zap-api-version.json
             curl -fsS http://127.0.0.1:8090/JSON/core/action/shutdown/; echo
             wait "${zap_pid}"
       - store_artifacts:
@@ -135,7 +135,7 @@ jobs:
         default: "21.0"
       version:
         type: string
-        default: "2.17.0"
+        default: "2.17.1"
       caching:
         type: boolean
         default: true
@@ -190,7 +190,7 @@ jobs:
         default: "21.0"
       version:
         type: string
-        default: "2.17.0"
+        default: "2.17.1"
       caching:
         type: boolean
         default: true
@@ -269,7 +269,7 @@ jobs:
         default: "21.0"
       version:
         type: string
-        default: "2.17.0"
+        default: "2.17.1"
       caching:
         type: boolean
         default: true
@@ -367,14 +367,14 @@ jobs:
           verify_checksums: strict
       - run:
           name: Record install state
-          command: stat -c '%i %Y' "${HOME}/zap/zap-2.17.0.jar" > /tmp/first-install.txt
+          command: stat -c '%i %Y' "${HOME}/zap/zap-2.17.1.jar" > /tmp/first-install.txt
       - zap-scanner-orb/install:
           verify_checksums: strict
       - run:
           name: Verify the second invocation did not reinstall
           command: |
             set -euo pipefail
-            diff /tmp/first-install.txt <(stat -c '%i %Y' "${HOME}/zap/zap-2.17.0.jar")
+            diff /tmp/first-install.txt <(stat -c '%i %Y' "${HOME}/zap/zap-2.17.1.jar")
             # BASH_ENV must remain valid after being appended to twice.
             test "$(command -v zap.sh)" = "${HOME}/bin/zap.sh"
       - verify-install
@@ -451,7 +451,7 @@ jobs:
         default: medium
       version:
         type: string
-        default: "2.17.0"
+        default: "2.17.1"
       caching:
         type: boolean
         default: true
@@ -526,13 +526,13 @@ jobs:
           # cimg jobs cached under /home/circleci, so it uses their key.
           name: Prepare the install cache key
           command: |
-            HOME=/home/circleci PARAM_VERSION=2.17.0 ORB_CACHE_KEY_FILE=/tmp/zap-scanner-orb-cache-key \
+            HOME=/home/circleci PARAM_VERSION=2.17.1 ORB_CACHE_KEY_FILE=/tmp/zap-scanner-orb-cache-key \
               bash src/scripts/cache_key.sh
       - restore_cache:
-          key: zap-scanner-orb-v1-2.17.0-{{ checksum "/tmp/zap-scanner-orb-cache-key" }}
+          key: zap-scanner-orb-v1-2.17.1-{{ checksum "/tmp/zap-scanner-orb-cache-key" }}
       - run:
           name: Run install script tests
-          command: SEED_ARCHIVE=/home/circleci/.cache/zap-scanner-orb/2.17.0/noarch/ZAP_2.17.0_Linux.tar.gz bash .circleci/scripts/install_script_tests.sh
+          command: SEED_ARCHIVE=/home/circleci/.cache/zap-scanner-orb/2.17.1/noarch/ZAP_2.17.1_Linux.tar.gz bash .circleci/scripts/install_script_tests.sh
       - zap-scanner-orb/install:
           verify_checksums: strict
       - run:
@@ -549,16 +549,16 @@ jobs:
       - checkout
       - run:
           name: Prepare the install cache key
-          command: PARAM_VERSION=2.17.0 ORB_CACHE_KEY_FILE=/tmp/zap-scanner-orb-cache-key bash src/scripts/cache_key.sh
+          command: PARAM_VERSION=2.17.1 ORB_CACHE_KEY_FILE=/tmp/zap-scanner-orb-cache-key bash src/scripts/cache_key.sh
       - restore_cache:
-          key: zap-scanner-orb-v1-2.17.0-{{ checksum "/tmp/zap-scanner-orb-cache-key" }}
+          key: zap-scanner-orb-v1-2.17.1-{{ checksum "/tmp/zap-scanner-orb-cache-key" }}
       - run:
           name: Verify the cached archive
           command: |
             set -euo pipefail
-            test -f /home/circleci/.cache/zap-scanner-orb/2.17.0/noarch/ZAP_2.17.0_Linux.tar.gz
-            expected=$(grep -oP '\["2\.17\.0/noarch"\]="\K[0-9a-f]{128}' src/scripts/install.sh)
-            test "$(sha512sum /home/circleci/.cache/zap-scanner-orb/2.17.0/noarch/ZAP_2.17.0_Linux.tar.gz | awk '{ print $1 }')" = "${expected}"
+            test -f /home/circleci/.cache/zap-scanner-orb/2.17.1/noarch/ZAP_2.17.1_Linux.tar.gz
+            expected=$(grep -oP '\["2\.17\.1/noarch"\]="\K[0-9a-f]{128}' src/scripts/install.sh)
+            test "$(sha512sum /home/circleci/.cache/zap-scanner-orb/2.17.1/noarch/ZAP_2.17.1_Linux.tar.gz | awk '{ print $1 }')" = "${expected}"
       - run:
           name: Install from the cached archive
           command: |
@@ -566,10 +566,10 @@ jobs:
             PARAM_INSTALL_PATH="${HOME}/zap" \
             PARAM_BIN_PATH="${HOME}/bin" \
             PARAM_VERIFY_CHECKSUMS=strict \
-            PARAM_VERSION=2.17.0 \
+            PARAM_VERSION=2.17.1 \
             PARAM_CACHING=true \
             bash src/scripts/install.sh 2>&1 | tee /tmp/install.log
-            grep -q "Using ZAP_2.17.0_Linux.tar.gz from the cache." /tmp/install.log
+            grep -q "Using ZAP_2.17.1_Linux.tar.gz from the cache." /tmp/install.log
             if grep -q "Downloading" /tmp/install.log; then
               echo "expected the cached archive to be used"
               exit 1
@@ -587,12 +587,12 @@ jobs:
       - checkout
       - run:
           name: Prepare the install cache key
-          command: PARAM_VERSION=2.17.0 ORB_CACHE_KEY_FILE=/tmp/zap-scanner-orb-cache-key bash src/scripts/cache_key.sh
+          command: PARAM_VERSION=2.17.1 ORB_CACHE_KEY_FILE=/tmp/zap-scanner-orb-cache-key bash src/scripts/cache_key.sh
       - restore_cache:
-          key: zap-scanner-orb-v1-2.17.0-{{ checksum "/tmp/zap-scanner-orb-cache-key" }}
+          key: zap-scanner-orb-v1-2.17.1-{{ checksum "/tmp/zap-scanner-orb-cache-key" }}
       - run:
           name: Run install script tests
-          command: SEED_ARCHIVE=/home/circleci/.cache/zap-scanner-orb/2.17.0/noarch/ZAP_2.17.0_Linux.tar.gz bash .circleci/scripts/install_script_tests.sh
+          command: SEED_ARCHIVE=/home/circleci/.cache/zap-scanner-orb/2.17.1/noarch/ZAP_2.17.1_Linux.tar.gz bash .circleci/scripts/install_script_tests.sh
 
   checksum-table:
     description: >
@@ -643,7 +643,7 @@ workflows:
             parameters:
               java: ["17.0", "21.0", "25.0"]
               resource_class: [medium, arm.medium]
-              version: ["2.17.0"]
+              version: ["2.17.1"]
           filters: *filters
       # Every other pinned release, each on the oldest Java it supports. Caching
       # is disabled so these don't accumulate cache storage.
@@ -669,7 +669,7 @@ workflows:
             alias: install-java17-matrix
             parameters:
               java: ["17.0"]
-              version: ["2.16.0", "2.16.1"]
+              version: ["2.16.0", "2.16.1", "2.17.0"]
           caching: false
           filters: *filters
       # The oldest release whose launcher accepts modern Java versions.
@@ -832,7 +832,7 @@ workflows:
       - script-tests-ubi8:
           filters: *filters
       - install-cache-roundtrip:
-          # The 2.17.0 installs populate the cache this job restores.
+          # The 2.17.1 installs populate the cache this job restores.
           requires: [install-java-matrix]
           filters: *filters
       - install-script-tests:

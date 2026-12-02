@@ -110,7 +110,7 @@ Start your app as a service container, install ZAP, scan. On CircleCI, add the o
 version: 2.1
 
 orbs:
-  zap: juburr/zap-scanner-orb@1.1.2
+  zap: juburr/zap-scanner-orb@1.1.3
 
 jobs:
   dast:
@@ -121,7 +121,7 @@ jobs:
       - image: bkimminich/juice-shop:latest
     steps:
       - zap/install:
-          version: "2.17.0"
+          version: "2.17.1"
       - zap/scan:
           target: http://localhost:3000
           fail_on: medium
@@ -148,10 +148,10 @@ jobs:
         image: bkimminich/juice-shop:latest
         ports: ["3000:3000"]
     steps:
-      - uses: juburr/zap-scanner-orb/actions/install@v1.1.2
+      - uses: juburr/zap-scanner-orb/actions/install@v1.1.3
         with:
-          version: "2.17.0"
-      - uses: juburr/zap-scanner-orb/actions/scan@v1.1.2
+          version: "2.17.1"
+      - uses: juburr/zap-scanner-orb/actions/scan@v1.1.3
         with:
           target: http://localhost:3000
           fail_on: medium
@@ -352,7 +352,7 @@ Every ZAP release still hosted by the ZAP project has a pinned checksum, so it i
 
 | ZAP version | Java | Executor example | Red Hat UBI 8 package |
 | --- | --- | --- | --- |
-| 2.16.0 – 2.17.0 | 17 or newer | `cimg/openjdk:21.0` | `java-21-openjdk-headless` |
+| 2.16.0 – 2.17.1 | 17 or newer | `cimg/openjdk:21.0` | `java-21-openjdk-headless` |
 | 2.12.0 – 2.15.0 | 11 or newer | `cimg/openjdk:21.0` | `java-21-openjdk-headless` |
 | 2.7.0 – 2.11.1 | 8 or newer | `cimg/openjdk:21.0` | `java-21-openjdk-headless` |
 | 2.4.0, 2.4.2, 2.4.3, 2.5.0 | 7 or 8 only | `cimg/openjdk:8.0` | `java-1.8.0-openjdk-headless` |
@@ -436,7 +436,7 @@ Downloads the `ZAP_<version>_Linux.tar.gz` release archive, verifies it, extract
 
 | Parameter | Default | Description |
 | --- | --- | --- |
-| `version` | `2.17.0` | ZAP release to install, such as `2.17.0`; a leading `v` is ignored. Values that aren't a release version, such as `latest`, are rejected. |
+| `version` | `2.17.1` | ZAP release to install, such as `2.17.1`; a leading `v` is ignored. Values that aren't a release version, such as `latest`, are rejected. |
 | `install_path` | `$HOME/zap` | Absolute path of the directory to extract ZAP into. It must not exist or must be empty. |
 | `bin_path` | `$HOME/bin` | Absolute path of the directory for the `zap.sh` symlink, added to the `PATH` of later steps when it isn't already on it. |
 | `verify_checksums` | `strict` | `strict`, `known_versions` or `false`. See [Checksum Verification](#-checksum-verification). |
@@ -487,12 +487,12 @@ Each of the orb's commands has a GitHub Action of the same name. The actions run
 
 The [Quick Start](#-quick-start) shows a complete workflow. How they differ from the orb's commands:
 
-- **Versions.** An action is referenced by the repository's release tag, such as `v1.1.2`, the same tag the orb is published from. There is no moving major tag such as `v1` yet. For the strongest pinning, use the tag's commit SHA: `juburr/zap-scanner-orb/actions/scan@<sha> # v1.1.1`.
+- **Versions.** An action is referenced by the repository's release tag, such as `v1.1.3`, the same tag the orb is published from. There is no moving major tag such as `v1` yet. For the strongest pinning, use the tag's commit SHA: `juburr/zap-scanner-orb/actions/scan@<sha> # v1.1.1`.
 - **Environment variables.** The orb expands `$NAME` in its string parameters with the CircleCI CLI, which GitHub's runners don't have, so the actions take values as they are. Use GitHub's expressions instead, such as `target: http://localhost:${{ env.APP_PORT }}`. A leading `~` in `install_path` and `bin_path` is still the home directory.
 - **Authenticated scans.** `auth_header_value` still takes the *name* of an environment variable. Set that variable from a secret in the step's `env`:
 
   ```yaml
-      - uses: juburr/zap-scanner-orb/actions/scan@v1.1.2
+      - uses: juburr/zap-scanner-orb/actions/scan@v1.1.3
         env:
           ZAP_AUTH_HEADER_VALUE: Bearer ${{ secrets.API_TOKEN }}
         with:
@@ -501,7 +501,7 @@ The [Quick Start](#-quick-start) shows a complete workflow. How they differ from
 
 - **Reports.** With `store_artifacts`, the action uploads `output_dir` with [`actions/upload-artifact`](https://github.com/actions/upload-artifact) as an artifact named `zap-reports-` plus a random suffix, so several scans in one run don't collide, including when the scan fails.
 - **`no_output_timeout`** has no effect on GitHub Actions. Give the scan step `timeout-minutes` instead.
-- **Java.** GitHub's `ubuntu-24.04` runner includes Java 17, which ZAP 2.17.0 needs. On other runners, or for another Java, use [`actions/setup-java`](https://github.com/actions/setup-java) before `install`, as CI does; ZAP 2.17.0 and newer honor the `JAVA_HOME` it sets.
+- **Java.** GitHub's `ubuntu-24.04` runner includes Java 17, which ZAP 2.17.1 needs. On other runners, or for another Java, use [`actions/setup-java`](https://github.com/actions/setup-java) before `install`, as CI does; ZAP 2.17.0 and newer honor the `JAVA_HOME` it sets.
 - **Caching.** `caching` stores the verified release archive with [`actions/cache`](https://github.com/actions/cache), with the same key ingredients as the orb (ZAP version, CPU architecture, home directory). The cache is restored before the install and saved right after it, and the archive is verified again when restored. It counts toward the repository's GitHub Actions cache storage.
 - **`PATH` and exports.** `install` puts `bin_path` on the `PATH` of later steps through `GITHUB_PATH`, and exports `ZAP_INSTALL_PATH` and `ZAP_VERSION` through `GITHUB_ENV`.
 - **Runners.** CI installs on `ubuntu-24.04` and `ubuntu-24.04-arm`, and runs baseline, full, api, authenticated, ignore-rules and custom plan scans of nginx containers on `ubuntu-24.04`, plus the scan script's own tests.
@@ -664,8 +664,8 @@ Every push then runs the following in `.circleci/test-deploy.yml`, and publishin
 - `.circleci/scripts/install_script_tests.sh`, which runs the install script directly against malformed input, missing tools, old or unparseable Java, cache corruption, and other failure paths.
 - A check that re-derives every pinned checksum from the values recorded in `upstream_checksums.txt`, and that every pinned version is tested.
 - The `scan` command running baseline, full, api, and custom plan scans of an nginx service container, plus a baseline scan with ZAP 2.12.0 on Java 11. The api scan's definition has the relative server `/`, and its operations must be scanned on the target.
-- Authenticated scans of an nginx container that requires an `X-Api-Key` header, on ZAP 2.17.0 and 2.12.0. These check that the header reaches only `auth_header_site` and that its value never appears in the outputs.
-- Baseline scans that ignore nginx's medium risk alerts with `ignore_rules`, on ZAP 2.17.0 and 2.12.0, which must pass at `fail_on: medium` with those alerts absent from every report.
+- Authenticated scans of an nginx container that requires an `X-Api-Key` header, on ZAP 2.17.1 and 2.12.0. These check that the header reaches only `auth_header_site` and that its value never appears in the outputs.
+- Baseline scans that ignore nginx's medium risk alerts with `ignore_rules`, on ZAP 2.17.1 and 2.12.0, which must pass at `fail_on: medium` with those alerts absent from every report.
 - `.circleci/scripts/scan_script_tests.sh`, which runs the scan script against a fake `zap.sh` to cover validation, plan generation, and result handling, then runs real scans of each type. One imports a definition by URL from a second host, which must receive nothing but the request for the definition.
 - Both test scripts again, on UBI 8 with its own OpenJDK package.
 

@@ -11,6 +11,7 @@
 # NONE means the ZAP project never published a checksum for that release.
 #
 # version  checksum                                                                  sources
+2.17.1     SHA-256:422ef5424c291a6ed7154894e83df3f4e6fbad511465c0ceaf0fc47b0eb24a58  zap-admin
 2.17.0     SHA-256:efe799aaa3627db683b43f00c9c210aea0b75c00cc8f0a0f0434d12bb3ddde5a  notes,zap-admin
 2.16.1     SHA-256:5b2eb8319b085121a6e8ad50d69d67dbef8c867166f71a937bfc888d247a2ac1  notes,zap-admin
 2.16.0     SHA-256:a0779509e702ec53d41074eaa0ce41f2a964a822aa5be0380255a482e2e7fe8d  notes,zap-admin

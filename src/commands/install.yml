@@ -40,9 +40,9 @@ parameters:
       verification and is not recommended.
   version:
     type: string
-    default: "2.17.0"
+    default: "2.17.1"
     description: >
-      Version of ZAP to install, such as 2.17.0. A leading "v" is ignored, and
+      Version of ZAP to install, such as 2.17.1. A leading "v" is ignored, and
       environment variables are expanded.
 steps:
   - when:
